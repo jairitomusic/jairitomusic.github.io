@@ -6,8 +6,14 @@
 <title>Colección Jairito 2026 ©</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
+/* Tipografía de revista/fanzine: ALL AGES (KC Fonts) si está en /fonts; si no, Anton.
+   Descarga: fontspace.com/all-ages-font-f12184 → copia el .ttf a la carpeta fonts/ */
+@font-face{font-family:'All Ages';font-display:swap;
+  src:local('ALL AGES'),local('All Ages'),
+      url('fonts/AllAges.ttf') format('truetype'),url('fonts/ALLAGES.ttf') format('truetype'),url('fonts/all-ages.ttf') format('truetype')}
+
 /* El acento cambia con cada disco (lo asigna el script) y la transición es suave */
 @property --accent{syntax:'<color>';inherits:true;initial-value:#ff7a59}
 :root{
@@ -16,7 +22,9 @@
   --room:#1a0b4d; --room2:#4a1a8c;
   --wood:#e2a35a; --wood-d:#b3702f;
   --amber:var(--accent); --paper:#fff4e2; --muted:#cbbcf2;
-  --font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font:var(--type);
+  --display:'All Ages','Anton','Impact','Arial Narrow',sans-serif;
+  --type:'Special Elite','Courier New',monospace;
   transition:--accent calc(1.2s*var(--k)) ease;
 }
 @media (prefers-reduced-motion:reduce){:root{--k:.01}}
@@ -34,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
 header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px clamp(18px,4vw,48px) 0}
-header h1{font-size:clamp(18px,2.2vw,26px);font-weight:800;letter-spacing:-.01em}
+header h1{font-family:var(--display);font-size:clamp(20px,2.6vw,32px);font-weight:400;letter-spacing:.04em;text-transform:uppercase}
 header span{color:var(--muted);font-size:14px}
 .hr{display:flex;align-items:center;gap:14px}
 .mute{width:38px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;padding:0;border:1px solid rgba(255,244,226,.3);background:rgba(10,0,40,.3);transition:.2s}
@@ -96,8 +104,8 @@ header span{color:var(--muted);font-size:14px}
   background:conic-gradient(from 0deg,#b9b9c1,#4b4b52,#d8d8de,#4b4b52,#b9b9c1);box-shadow:0 3px 8px rgba(0,0,0,.6),0 0 0 2px #17171b;position:relative}
 .knob::after{content:"";position:absolute;left:47%;top:8%;width:6%;height:30%;background:#17171b;border-radius:2px}
 .led.on ~ .knob{transform:rotate(50deg)}
-.spd{display:flex;gap:calc(var(--tw)*.02);font-size:calc(var(--tw)*.028);font-weight:600;color:#7d7d86;letter-spacing:.02em}
-.spd b{font-weight:600}
+.spd{display:flex;gap:calc(var(--tw)*.02);font-family:var(--display);font-size:calc(var(--tw)*.034);font-weight:400;color:#7d7d86;letter-spacing:.06em}
+.spd b{font-weight:400}
 .led.on ~ .spd b:first-child{color:#d7d7de}
 
 .vinyl{position:absolute;left:50%;top:50%;width:80%;aspect-ratio:1;margin:-40% 0 0 -40%;z-index:2;opacity:0;
@@ -135,14 +143,14 @@ header span{color:var(--muted);font-size:14px}
   padding:6px clamp(18px,4vw,48px) 22px;max-width:1200px;width:100%;margin:0 auto;position:relative;z-index:6}
 .now{display:flex;align-items:center;gap:clamp(14px,3vw,34px);min-width:0;height:var(--ih);transition:opacity calc(.25s*var(--k))}
 .now.out{opacity:0}
-.rank{flex:none;font-size:clamp(64px,11vw,128px);font-weight:800;line-height:.8;color:var(--amber);
-  letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rank{flex:none;font-family:var(--display);font-size:clamp(64px,11vw,128px);font-weight:400;line-height:.9;color:var(--amber);
+  letter-spacing:.01em;font-variant-numeric:tabular-nums}
 /* El script reduce --s hasta que artista + álbum caben en la caja, así nada desborda ni descoloca los botones */
 .who{--s:1;flex:1;min-width:0;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
-.who b{display:block;font-size:calc(clamp(30px,5vw,64px)*var(--s));font-weight:800;line-height:.98;letter-spacing:-.03em;
+.who b{display:block;font-family:var(--display);text-transform:uppercase;font-size:calc(clamp(30px,5vw,64px)*var(--s));font-weight:400;line-height:1.05;letter-spacing:.02em;
   color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
-.who span{display:block;margin-top:.35em;font-size:calc(clamp(18px,2.5vw,34px)*var(--s));font-weight:600;line-height:1.1;
-  letter-spacing:-.01em;color:var(--accent);filter:brightness(1.25)}
+.who span{display:block;margin-top:.4em;font-family:var(--type);font-size:calc(clamp(16px,2.1vw,28px)*var(--s));font-weight:400;line-height:1.2;
+  letter-spacing:0;color:var(--accent);filter:brightness(1.25)}
 .ctrl{display:flex;gap:12px;flex:none}
 .ctrl button{width:clamp(54px,5vw,66px);aspect-ratio:1;padding:0;display:grid;place-items:center;border-radius:50%;
   border:2px solid rgba(255,244,226,.35);background:rgba(10,0,40,.35);transition:.2s}
@@ -166,7 +174,7 @@ header span{color:var(--muted);font-size:14px}
 .slot:hover img,.slot:focus-visible img{transform:translateY(-12px);filter:none}
 .slot.on img,.slot.on:hover img{filter:none;transform:translateY(-16px) scale(1.12);
   box-shadow:0 0 0 3px var(--accent),0 0 26px 4px color-mix(in srgb,var(--accent) 70%,transparent),0 14px 20px rgba(0,0,0,.5)}
-.slot .n{position:absolute;left:0;right:0;top:calc(100% + 12px);text-align:center;font-weight:800;font-size:15px;
+.slot .n{position:absolute;left:0;right:0;top:calc(100% + 12px);text-align:center;font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.04em;
   color:var(--muted);font-variant-numeric:tabular-nums}
 .slot.on .n{color:#1a0b4d;background:var(--accent);width:30px;margin:0 auto;border-radius:6px}
 
@@ -177,12 +185,12 @@ header span{color:var(--muted);font-size:14px}
 .loader .lv{width:110px;aspect-ratio:1;border-radius:50%;position:relative;animation:spin 1.4s linear infinite;
   background:repeating-radial-gradient(circle,#0a0a0a 0 2px,#171717 2px 3px);box-shadow:0 12px 30px rgba(0,0,0,.6)}
 .loader .lv::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px #0a0a0a}
-.loader .lt{font-weight:600;font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums}
-.loader button{padding:14px 40px;border:0;border-radius:999px;background:var(--accent);color:#1a0b4d;font-weight:800;font-size:18px;
+.loader .lt{font-weight:400;font-size:17px;color:var(--muted);font-variant-numeric:tabular-nums}
+.loader button{padding:14px 40px;border:0;border-radius:999px;background:var(--accent);color:#1a0b4d;font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:19px;
   box-shadow:0 0 30px color-mix(in srgb,var(--accent) 60%,transparent)}
 .loader button:hover{background:#fff}
 .choice{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
-.loader .choice button{padding:14px 30px;font-size:17px}
+.loader .choice button{padding:14px 30px;font-size:18px}
 .loader .choice button.ghost{background:transparent;color:var(--paper);box-shadow:none;border:2px solid rgba(255,244,226,.45)}
 .loader .choice button.ghost:hover{background:var(--paper);color:#1a0b4d}
 .loader .bar{width:min(240px,60vw);height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -418,7 +426,12 @@ stage.addEventListener('pointerup',e=>{
    Por defecto está SILENCIADO: se activa con el botón del altavoz.
    Cada disco busca su fragmento en  snippets/NN.mp3  (NN = posición con dos cifras: 01.mp3 … 20.mp3).
    Si el fichero no existe, solo suenan la aguja y el crepitar sintetizados. */
-const SOUND = { dir:'snippets/', volume:.85, start:0, end:null, loop:true };
+const SOUND = {
+  dir:'snippets/', volume:.85, start:0, end:null, loop:true,
+  bed:.55,        /* volumen del vinilo (crepitar, siseo, tic) cuando el disco no tiene música */
+  bedMusic:.9,    /* ídem cuando suena la música: súbelo para oír más la aguja, bájalo para menos */
+  wow:.0016       /* oscilación de velocidad del plato (0 = ninguna); da el "vaivén" típico del vinilo */
+};
 let muted=true, ac=null, synth=null, fadeT=null, musicT=null, wantMusic=false, snipP=Promise.resolve(false);
 const snd = new Audio(); snd.preload='auto';       // un único elemento reutilizado (así el desbloqueo vale para todos)
 const audioCtx = () => ac || (ac = new (window.AudioContext||window.webkitAudioContext)());
@@ -461,16 +474,21 @@ function needleDrop(t){
   o.connect(og).connect(c.destination); o.start(t); o.stop(t+.32);
   click(t+.004,.9*vol); click(t+.11,.35*vol,2500);
 }
-/* crepitar continuo de vinilo (level: volumen relativo) */
+/* vinilo girando: siseo + chasquidos + un "tic" y un golpe grave por vuelta (1,8 s, igual que el disco de la pantalla) */
 function crackleStart(t,level){
-  const c=ac, len=c.sampleRate*6, buf=c.createBuffer(1,len,c.sampleRate), ch=buf.getChannelData(0);
+  const c=ac, sr=c.sampleRate, rev=Math.round(sr*1.8), len=rev*3, buf=c.createBuffer(1,len,sr), ch=buf.getChannelData(0);
   for(let i=0;i<len;i++){
-    let v=(Math.random()*2-1)*.012;
-    if(Math.random()<.0007) v+=(Math.random()*2-1)*(Math.random()<.12?.9:.35);
+    let v=(Math.random()*2-1)*.03;                                            // siseo
+    if(Math.random()<.0012) v+=(Math.random()*2-1)*(Math.random()<.1?.8:.28); // chasquidos
     ch[i]=v;
   }
+  for(let k=0;k<3;k++){                                                       // marca de cada vuelta
+    const p=k*rev;
+    for(let j=0;j<sr*.012;j++) ch[p+j]+=(Math.random()*2-1)*.7*Math.exp(-j/(sr*.003));
+    for(let j=0;j<sr*.07;j++)  ch[p+j]+=.35*Math.sin(2*Math.PI*110*j/sr)*Math.exp(-j/(sr*.02));
+  }
   const src=c.createBufferSource(); src.buffer=buf; src.loop=true;
-  const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=500;
+  const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=90;
   const master=c.createGain(); master.gain.value=0;
   src.connect(hp).connect(master).connect(c.destination); src.start(t);
   master.gain.setTargetAtTime(level*SOUND.volume,t,.15);
@@ -483,6 +501,30 @@ function needleLift(){
   master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0,t,.07);
   src.stop(t+.5);
 }
+let musicNode=null;
+function connectMusic(){
+  try{
+    if(musicNode||!snd.src) return;
+    if(new URL(snd.src,location.href).origin!==location.origin) return;   // con file:// el navegador devolvería silencio
+    const c=audioCtx();
+    const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=35;
+    const lp=c.createBiquadFilter(); lp.type='lowpass';  lp.frequency.value=13500;   // quita el brillo "digital"
+    const warm=c.createBiquadFilter(); warm.type='lowshelf'; warm.frequency.value=140; warm.gain.value=2;
+    musicNode=c.createMediaElementSource(snd);
+    musicNode.connect(hp).connect(warm).connect(lp).connect(c.destination);
+  }catch(e){}
+}
+let wowT=null;
+function wowStart(){
+  clearInterval(wowT);
+  if(!SOUND.wow) return;
+  snd.preservesPitch=snd.mozPreservesPitch=snd.webkitPreservesPitch=false;
+  wowT=setInterval(()=>{
+    const t=performance.now()/1000;
+    snd.playbackRate=1+SOUND.wow*Math.sin(2*Math.PI*t/1.8)+SOUND.wow*.45*Math.sin(2*Math.PI*t/.6);
+  },60);
+}
+function wowStop(){ clearInterval(wowT); snd.playbackRate=1; }
 function startSound(){
   stopSound(true);
   if(muted) return;
@@ -490,19 +532,21 @@ function startSound(){
   const c=audioCtx(); c.resume(); const t=c.currentTime;
   needleDrop(t);                                   // la aguja cae
   const withMusic = snipP;                         // ¿hay fragmento para este disco?
-  crackleStart(t+.15, .6);                         // vinilo girando
+  crackleStart(t+.15, SOUND.bed);                  // vinilo girando
   musicT=setTimeout(async()=>{                     // la música entra justo después del golpe
     const ok=await withMusic;
     if(!ok||!wantMusic||muted) return;
+    connectMusic();
     snd.muted=false; snd.currentTime=SOUND.start; snd.loop=SOUND.loop&&SOUND.end==null; snd.volume=0;
-    snd.play().catch(()=>{}); fadeTo(SOUND.volume,200);
+    snd.play().catch(()=>{}); fadeTo(SOUND.volume,200); wowStart();
+    if(synth) synth.master.gain.setTargetAtTime(SOUND.bedMusic*SOUND.volume,ac.currentTime,.4);   // el vinilo se mezcla con la música
   },350);
 }
 function stopSound(silent){
   wantMusic=false; clearTimeout(musicT);
   if(!snd.paused){
-    if(silent){clearInterval(fadeT); snd.pause();}
-    else fadeTo(0,300,()=>snd.pause());
+    if(silent){clearInterval(fadeT); snd.pause(); wowStop();}
+    else fadeTo(0,300,()=>{snd.pause(); wowStop();});
   }
   if(synth){
     if(silent){ try{synth.src.stop();}catch(e){} synth=null; }
