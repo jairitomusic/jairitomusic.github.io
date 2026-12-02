@@ -181,6 +181,10 @@ header span{color:var(--muted);font-size:14px}
 .loader button{padding:14px 40px;border:0;border-radius:999px;background:var(--accent);color:#1a0b4d;font-weight:800;font-size:18px;
   box-shadow:0 0 30px color-mix(in srgb,var(--accent) 60%,transparent)}
 .loader button:hover{background:#fff}
+.choice{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.loader .choice button{padding:14px 30px;font-size:17px}
+.loader .choice button.ghost{background:transparent;color:var(--paper);box-shadow:none;border:2px solid rgba(255,244,226,.45)}
+.loader .choice button.ghost:hover{background:var(--paper);color:#1a0b4d}
 .loader .bar{width:min(240px,60vw);height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
 .loader .bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
 
@@ -201,6 +205,10 @@ header span{color:var(--muted);font-size:14px}
   <div class="lv"></div>
   <div class="bar"><i id="loadBar"></i></div>
   <div class="lt" id="loadTxt">Preparando Colección… 0/20</div>
+  <div class="choice" id="choice" hidden>
+    <button id="withSound" type="button">Entrar con sonido</button>
+    <button id="noSound" type="button" class="ghost">Entrar sin sonido</button>
+  </div>
 </div>
 
 <header>
@@ -501,18 +509,21 @@ function stopSound(silent){
     else needleLift();                             // la aguja se levanta
   }
 }
-$('mute').onclick=()=>{
-  muted=!muted; $('mute').classList.toggle('off',muted);
-  $('mute').setAttribute('aria-label',muted?'Activar sonido':'Silenciar');
-  if(muted){ stopSound(true); return; }
-  /* este clic es el gesto que desbloquea el audio del navegador */
+function unlockSnd(){            // debe llamarse dentro de un clic: desbloquea el audio del navegador
+  snd.muted=true;
+  snd.play().then(()=>{ if(!wantMusic) snd.pause(); }).catch(()=>{});
+}
+function setMuted(m){
+  muted=m; $('mute').classList.toggle('off',m);
+  $('mute').setAttribute('aria-label',m?'Activar sonido':'Silenciar');
+  if(m){ stopSound(true); return; }
   audioCtx().resume();
   if(cur>-1){
-    snipP=prepareSnippet(cur);
-    snd.muted=true; snd.play().then(()=>{ if(!wantMusic) snd.pause(); }).catch(()=>{});
+    snipP=prepareSnippet(cur); unlockSnd();
     if(disc.classList.contains('on')) startSound();
   }
-};
+}
+$('mute').onclick=()=>setMuted(!muted);
 
 /* Color dominante: agrupa los píxeles por tono, pondera por viveza y devuelve un color luminoso */
 function dominant(img){
@@ -572,8 +583,17 @@ async function preload(){
     im.src=d.img;
   });
   await Promise.race([Promise.all(DATA.map(one)),new Promise(r=>setTimeout(r,10000))]);
-  const l=$('loader'); l.classList.add('done'); setTimeout(()=>l.remove(),700);
-  go(0);
+  /* Sin opción por defecto: la persona elige y ese clic desbloquea el audio */
+  $('loadTxt').textContent='Colección lista';
+  $('choice').hidden=false; $('withSound').focus();
+  const enter=withSound=>{
+    setMuted(!withSound);
+    const l=$('loader'); l.classList.add('done'); setTimeout(()=>l.remove(),700);
+    go(0);
+    if(withSound) unlockSnd();
+  };
+  $('withSound').onclick=()=>enter(true);
+  $('noSound').onclick=()=>enter(false);
 }
 addEventListener('load',preload);
 </script>
