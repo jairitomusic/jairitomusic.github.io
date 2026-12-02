@@ -287,7 +287,7 @@ const DATA = [
 
 const $ = id => document.getElementById(id);
 const K = matchMedia('(prefers-reduced-motion: reduce)').matches ? .01 : 1;
-const SPEED = .2;   /* 1 = original; menor = más rápido */
+const SPEED = .3;   /* 1 = original; menor = más rápido */
 const sleep = ms => new Promise(r => setTimeout(r, ms*K*SPEED));
 const pad = n => String(n).padStart(2,'0');
 const REST = '-10deg', PLAY = '14deg';
