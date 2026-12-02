@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<title>Jairito's Collection 2026 ©</title>
+<title>Colección Jairito 2026 ©</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
@@ -45,9 +45,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px clamp(18px,4vw,48px) 0}
 header h1{font-family:var(--display);font-size:clamp(20px,2.6vw,32px);font-weight:400;letter-spacing:.04em;text-transform:uppercase}
 header span{color:var(--muted);font-size:14px}
-.hr{display:flex;align-items:center;gap:14px}
+.hr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+header{flex-wrap:wrap}
+.seg{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(255,244,226,.3);background:rgba(10,0,40,.3)}
+.seg button{border:0;background:none;padding:7px 15px;border-radius:999px;font-family:var(--display);font-weight:400;
+  text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--muted);transition:.3s}
+.seg button:hover:not(:disabled){color:#fff}
+.seg button.on{background:var(--accent);color:#1a0b4d}
+.seg button:disabled{cursor:default}
+#title{transition:opacity calc(.4s*var(--k)),filter calc(.4s*var(--k)),transform calc(.4s*var(--k))}
+#title.swap{opacity:0;filter:blur(6px);transform:translateY(-8px)}
+
+/* ---------- TRANSICIÓN ENTRE COLECCIONES ---------- */
+.veil{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--accent) 40%,#1a0b4d),#0c0326 75%);
+  clip-path:circle(0 at var(--vx,50%) var(--vy,50%));
+  transition:clip-path calc(.85s*var(--k)) cubic-bezier(.7,0,.2,1),opacity calc(.8s*var(--k)) ease}
+.veil.on{clip-path:circle(150vmax at var(--vx,50%) var(--vy,50%))}
+.veil.off{opacity:0}
+.veil .vc{text-align:center;padding:0 24px}
+.veil .vt,.veil .vs{opacity:0;transform:translateY(14px);transition:opacity calc(.55s*var(--k)) ease calc(.45s*var(--k)),transform calc(.7s*var(--k)) ease calc(.45s*var(--k))}
+.veil.on .vt,.veil.on .vs{opacity:1;transform:none}
+.veil .vt{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,7vw,88px);line-height:1;letter-spacing:.02em;color:#fff}
+.veil .vs{margin-top:14px;font-family:var(--type);font-size:clamp(16px,2.2vw,26px);color:var(--accent);filter:brightness(1.3)}
+.row.fx .slot{transition:opacity calc(.5s*var(--k)) ease,transform calc(.6s*var(--k)) cubic-bezier(.2,.8,.2,1),filter calc(.5s*var(--k)) ease;
+  transition-delay:calc(var(--i)*16ms*var(--k))}
+.row.out .slot{opacity:0;transform:translateY(46px) scale(.92);filter:blur(4px)}
+.row.in .slot{opacity:0;transform:translateY(-46px) scale(.92);filter:blur(4px)}
 .mute{width:38px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;padding:0;border:1px solid rgba(255,244,226,.3);background:rgba(10,0,40,.3);transition:.2s}
-.mute:hover{background:var(--paper);color:#1a0b4d}
+.mute:hover:not(:disabled){background:var(--paper);color:#1a0b4d}
+.mute:disabled{opacity:.3;cursor:default}
+.mode .ic-cont{display:none}
+.mode.cont .ic-loop{display:none}
+.mode.cont .ic-cont{display:block}
+.mode.cont{background:var(--accent);border-color:var(--accent);color:#1a0b4d}
 .mute svg{width:20px;height:20px;fill:currentColor}
 .mute:not(.off) .slash,.mute.off .waves{display:none}
 [hidden]{display:none!important}
@@ -208,21 +239,32 @@ header span{color:var(--muted);font-size:14px}
 </head>
 <body>
 
+<div class="veil" id="veil" aria-hidden="true"><div class="vc"><div class="vt" id="vt"></div><div class="vs" id="vs"></div></div></div>
+
 <div class="bgfx" aria-hidden="true"><i id="bgA"></i><i id="bgB"></i></div>
 
 <div class="loader" id="loader" role="status" aria-live="polite">
   <div class="lv"></div>
   <div class="bar"><i id="loadBar"></i></div>
-  <div class="lt" id="loadTxt">Loading Colection… 0/20</div>
+  <div class="lt" id="loadTxt">Preparando Colección… 0/20</div>
   <div class="choice" id="choice" hidden>
-    <button id="withSound" type="button">Enter With Sound</button>
-    <button id="noSound" type="button" class="ghost">Enter Without Sound</button>
+    <button id="withSound" type="button">Entrar con sonido</button>
+    <button id="noSound" type="button" class="ghost">Entrar sin sonido</button>
   </div>
 </div>
 
 <header>
-  <h1 id="title">Jairito's Collection 2026 ©</h1>
-  <div class="hr"><span>Use ← → or just click any record</span>
+  <h1 id="title">Colección Jairito 2026 ©</h1>
+  <div class="hr">
+    <div class="seg" role="group" aria-label="Ranking">
+      <button type="button" data-set="es" class="on" aria-pressed="true">Nacional</button>
+      <button type="button" data-set="int" aria-pressed="false">International</button>
+    </div>
+    <span id="hint">Usa ← → o toca un disco de la estantería</span>
+    <button id="modeBtn" class="mute mode cont" type="button" disabled aria-label="Reproducción continua (20 → 01)" title="Reproducción continua (20 → 01)">
+      <svg class="ic-loop" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>
+      <svg class="ic-cont" viewBox="0 0 24 24"><path d="M3 10h11v2H3zm0-4h11v2H3zm0 8h7v2H3zm13-1v8l6-4z"/></svg>
+    </button>
     <button id="mute" class="mute off" type="button" aria-label="Activar sonido" title="Sonido">
       <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button></div>
@@ -259,46 +301,73 @@ header span{color:var(--muted);font-size:14px}
 <nav class="shelf" id="shelf" aria-label="Estantería de discos"><div class="row" id="row"></div></nav>
 
 <script>
-/* Orden de reproducción: del 20 al 01. Para cambiar el título edita esta línea: */
-document.getElementById('title').textContent = "Jairito's Collection 2026 ©";
+/* Dos colecciones: nacional (ES) e internacional (EN). El orden de reproducción va de la posición más alta a la 01. */
+const mk = ([pos,artist,album,img]) => ({pos,artist,album,img});
+const NAC = [
+ [20,"Toundra","Siete","https://i.scdn.co/image/ab67616d0000b273eb27ac857019e01334c55fc7"],
+ [19,"Bernal","Vida y Milagros","https://i.scdn.co/image/ab67616d0000b273ccf633b30c077b00b6f0b611"],
+ [18,"1111","Historias de Ángeles","https://i.scdn.co/image/ab67616d0000b2737f9b136b095d9b4069145463"],
+ [17,"Memocracia","Cada Vez Más Cerca","https://i.scdn.co/image/ab67616d0000b273558fcfcd69be4f7906805da8"],
+ [16,"Néctar","Con Este Disco (Lo) Vamos a Petar","https://i.scdn.co/image/ab67616d0000b2739c832252c9d4cc7b7c51ee27"],
+ [15,"María Arnal","AMA","https://i.scdn.co/image/ab67616d0000b27392da388597a567e1b9f2f639"],
+ [14,"Hostia Pedagógica","Homo Lamentábilis","https://i.scdn.co/image/ab67616d0000b273c51f7f73cb0195357b56470a"],
+ [13,"Monstruo Laberinto","Negro Fosforito","https://i.scdn.co/image/ab67616d0000b273afddb1b82127504bf0ea62b3"],
+ [12,"Los Enemigos","Canciones Chulas","https://i.scdn.co/image/ab67616d0000b2739319ea57ab265dd88d311e45"],
+ [11,"EzEzEz","Burubero","https://i.scdn.co/image/ab67616d0000b273d9157005665722a6f2bf7055"],
+ [10,"Romàntic Dimoni","Primer Moviment","https://i.scdn.co/image/ab67616d0000b273c3530ad9b4adc8a2fb9f0cfb"],
+ [9,"Gara Durán","GARA","https://i.scdn.co/image/ab67616d0000b273ecdf06ed0908e92342674bbe"],
+ [8,"Cora Yako","Mil Pequeños Cortes","https://i.scdn.co/image/ab67616d0000b2737c551c6ddf13a1c8e0a3555c"],
+ [7,"Erik Urano","Stalker","https://i.scdn.co/image/ab67616d0000b273c0a50bd8d9db1c7b3ce27969"],
+ [6,"Holywater","A Sudden Lack Of Trust","https://i.scdn.co/image/ab67616d0000b27321583054f7c84aa034d148a2"],
+ [5,"Viva Belgrado","Mientras el Guadalquivir fluye y fluye y fluye","https://i.scdn.co/image/ab67616d0000b273f9a9ed9082daa4381609ec29"],
+ [4,"Cervatana","Cervatana","https://i.scdn.co/image/ab67616d0000b273353e1b019024f41525fb1ce1"],
+ [3,"Barry B","Fortuna Kid","https://i.scdn.co/image/ab67616d0000b27303c47d548448707e338c5387"],
+ [2,"Alcalá Norte","Dejémoslo Como Estaba","https://i.scdn.co/image/ab67616d0000b2739eb072b9137337f066d2756b"],
+ [1,"Sandré","Paciencia Infinita","https://i.scdn.co/image/ab67616d0000b273bb9a66a2808d0c5e8b68f268"]
+].map(mk);
+const INT = [
+ [35,"Violet Grohl","Be Sweet To Me","https://i.scdn.co/image/ab67616d0000b27382bbd26f6980696211e86a3f"],
+ [34,"Cult Of Luna","In The Shadow of Your Shadow","https://i.scdn.co/image/ab67616d0000b273527469f143539437fbd96090"],
+ [33,"Shygirl","Swallow!","https://i.scdn.co/image/ab67616d0000b273386f243bc8f40a2669ba7aa6"],
+ [32,"Deadletter","Existence Is Bliss","https://i.scdn.co/image/ab67616d0000b273a7348e2617f0de56e25437a4"],
+ [31,"Bodega","All Inside Aquarium","https://i.scdn.co/image/ab67616d0000b2731b5222f7cc79e5ee814f81cb"],
+ [30,"A Wilhelm Scream","Cheap Heat","https://i.scdn.co/image/ab67616d0000b2731a2442b0de4f8f30e8a78b26"],
+ [29,"Chalk","Crystalpunk","https://i.scdn.co/image/ab67616d0000b2730835b89734a72bfb718ce22e"],
+ [28,"Genesis Owusu","REDSTAR WU & THE WORLDWIDE SCOURGE","https://i.scdn.co/image/ab67616d0000b27370202a53753de37a79b85d4a"],
+ [27,"Gurriers","Nobody's Coming To Save You","https://i.scdn.co/image/ab67616d0000b273eb290fc0ce4c3f3410bdfc72"],
+ [26,"Courtney Barnett","Creature Of Habit","https://i.scdn.co/image/ab67616d0000b27397f5c55e414c80933cf4594c"],
+ [25,"Down","Volume V","https://i.scdn.co/image/ab67616d0000b2735431b90fe93a67935d585ac7"],
+ [24,"Ratboys","Singin’ to an Empty Chair","https://i.scdn.co/image/ab67616d0000b27336759abf53baa9daf1e49c7e"],
+ [23,"Chat Pile","Who Loves The Sun","https://i.scdn.co/image/ab67616d0000b273ab1229a45362b56b4d06a405"],
+ [22,"Slayyyter","WOR$T GIRL IN AMERICA","https://i.scdn.co/image/ab67616d0000b2734c6a0c9499470002aa8ba96f"],
+ [21,"Converge","Love Is Not Enough","https://i.scdn.co/image/ab67616d0000b2734576b3c0d15b1200011f1dea"],
+ [20,"Comeback Kid","Chosen Hell","https://i.scdn.co/image/ab67616d0000b2734911869d82f5f5f8cec41822"],
+ [19,"Grade 2","Talk About It","https://i.scdn.co/image/ab67616d0000b273ace27fd312f61a859c0cf5c0"],
+ [18,"Gluecifer","Same Drug New High","https://i.scdn.co/image/ab67616d0000b273a7f054c143f10c7db7eec2cd"],
+ [17,"Green Lung","Necropolitan","https://i.scdn.co/image/ab67616d0000b2735e2161bf3f93be672b7220d9"],
+ [16,"The Menzingers","Everything I Ever Saw","https://i.scdn.co/image/ab67616d0000b273165dcfa21e28be4ebc1e7d20"],
+ [15,"The Maine","Joy Next Door","https://i.scdn.co/image/ab67616d0000b273c7a7313d20bfaf33ceaa7b02"],
+ [14,"Olivia Rodrigo","You Seem Pretty Sad For A Girl So In Love","https://i.scdn.co/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46"],
+ [13,"Death Cab For Cutie","I Built You a Tower","https://i.scdn.co/image/ab67616d0000b2731356b24d48cbabc44384e753"],
+ [12,"Spanish Love Songs","Future Nausea","https://i.scdn.co/image/ab67616d0000b273867ceec64481fd6fde8ef4de"],
+ [11,"Fontaines D.C.","Dopamine Chamber","https://i.scdn.co/image/ab67616d0000b273fbecc7ddcbffd09181ce01ba"],
+ [10,"Basement","Wired","https://i.scdn.co/image/ab67616d0000b273a675d0727fc981040c158baf"],
+ [9,"Phoebe Bridges","Lost Weekend","https://i.scdn.co/image/ab67616d0000b27325a647ace83ba32770ab5d0f"],
+ [8,"Neurosis","An Undying Love For a Burning World","https://i.scdn.co/image/ab67616d0000b273bd767c768b96b538e09be7af"],
+ [7,"Yard Act","You're Gonna Need A Little Music","https://i.scdn.co/image/ab67616d0000b2733d598aac2c037a46418ac01d"],
+ [6,"Poison The Well","Peace In Place","https://i.scdn.co/image/ab67616d0000b273f0948613b6d9890cf340e7dc"],
+ [5,"Kneecap","FENIAN","https://i.scdn.co/image/ab67616d0000b273041959df72c5e828894be6f2"],
+ [4,"Snail Mail","Ricochet","https://i.scdn.co/image/ab67616d0000b273e22bac16a37570489587ad5c"],
+ [3,"Quicksand","Bring On The Psychics","https://i.scdn.co/image/ab67616d0000b2732772db17761e3f7e663fb752"],
+ [2,"Social Distortion","Born To Kill","https://i.scdn.co/image/ab67616d0000b2730f71e03905b85f92ef8ff5e6"],
+ [1,"Tigers Jaw","Lost On You","https://i.scdn.co/image/ab67616d0000b273100ddda181720b5a53763b3c"]
+].map(mk);
 
-const DATA = [
-[35,"Violet Grohl","Be Sweet To Me","https://i.scdn.co/image/ab67616d0000b27382bbd26f6980696211e86a3f"],
-[34,"Cult Of Luna","In The Shadow of Your Shadow","https://i.scdn.co/image/ab67616d0000b273527469f143539437fbd96090"],
-[33,"Shygirl","Swallow!","https://i.scdn.co/image/ab67616d0000b273386f243bc8f40a2669ba7aa6"],
-[32,"Deadletter","Existence Is Bliss","https://i.scdn.co/image/ab67616d0000b273a7348e2617f0de56e25437a4"],
-[31,"Bodega","All Inside Aquarium","https://i.scdn.co/image/ab67616d0000b2731b5222f7cc79e5ee814f81cb"],
-[30,"A Wilhelm Scream","Cheap Heat","https://i.scdn.co/image/ab67616d0000b2731a2442b0de4f8f30e8a78b26"],
-[29,"Chalk","Crystalpunk","https://i.scdn.co/image/ab67616d0000b2730835b89734a72bfb718ce22e"],
-[28,"Genesis Owusu","REDSTAR WU & THE WORLDWIDE SCOURGE","https://i.scdn.co/image/ab67616d0000b27370202a53753de37a79b85d4a"],
-[27,"Gurriers","Nobody's Coming To Save You","https://i.scdn.co/image/ab67616d0000b273eb290fc0ce4c3f3410bdfc72"],
-[26,"Courtney Barnett","Creature Of Habit","https://i.scdn.co/image/ab67616d0000b27397f5c55e414c80933cf4594c"],
-[25,"Down","Volume V","https://i.scdn.co/image/ab67616d0000b2735431b90fe93a67935d585ac7"],
-[24,"Ratboys","Singin’ to an Empty Chair","https://i.scdn.co/image/ab67616d0000b27336759abf53baa9daf1e49c7e"],
-[23,"Chat Pile","Who Loves The Sun","https://i.scdn.co/image/ab67616d0000b273ab1229a45362b56b4d06a405"],
-[22,"Slayyyter","WOR$T GIRL IN AMERICA","https://i.scdn.co/image/ab67616d0000b2734c6a0c9499470002aa8ba96f"],
-[21,"Converge","Love Is Not Enough","https://i.scdn.co/image/ab67616d0000b2734576b3c0d15b1200011f1dea"],
-[20,"Comeback Kid","Chosen Hell","https://i.scdn.co/image/ab67616d0000b2734911869d82f5f5f8cec41822"],
-[19,"Neurosis","An Undying Love For a Burning World","https://i.scdn.co/image/ab67616d0000b273bd767c768b96b538e09be7af"],
-[18,"Gluecifer","Same Drug New High","https://i.scdn.co/image/ab67616d0000b273a7f054c143f10c7db7eec2cd"],
-[17,"Green Lung","Necropolitan","https://i.scdn.co/image/ab67616d0000b2735e2161bf3f93be672b7220d9"],
-[16,"Basement","Wired","https://i.scdn.co/image/ab67616d0000b273a675d0727fc981040c158baf"],
-[15,"The Maine","Joy Next Door","https://i.scdn.co/image/ab67616d0000b273c7a7313d20bfaf33ceaa7b02"],
-[14,"Quicksand","Bring On The Psychics","https://i.scdn.co/image/ab67616d0000b2732772db17761e3f7e663fb752"],
-[13,"Death Cab For Cutie","I Built You a Tower","https://i.scdn.co/image/ab67616d0000b2731356b24d48cbabc44384e753"],
-[12,"Poison The Well","Peace In Place","https://i.scdn.co/image/ab67616d0000b273f0948613b6d9890cf340e7dc"],
-[11,"Fontaines D.C.","Dopamine Chamber","https://i.scdn.co/image/ab67616d0000b273fbecc7ddcbffd09181ce01ba"],
-[10,"The Menzingers","Everything I Ever Saw","https://i.scdn.co/image/ab67616d0000b273165dcfa21e28be4ebc1e7d20"],
-[9,"Phoebe Bridges","Lost Weekend","https://i.scdn.co/image/ab67616d0000b27325a647ace83ba32770ab5d0f"],
-[8,"Grade 2","Talk About It","https://i.scdn.co/image/ab67616d0000b273ace27fd312f61a859c0cf5c0"],
-[7,"Yard Act","You're Gonna Need A Little Music","https://i.scdn.co/image/ab67616d0000b2733d598aac2c037a46418ac01d"],
-[6,"Spanish Love Songs","Future Nausea","https://i.scdn.co/image/ab67616d0000b273867ceec64481fd6fde8ef4de"],
-[5,"Kneecap","FENIAN","https://i.scdn.co/image/ab67616d0000b273041959df72c5e828894be6f2"],
-[4,"Snail Mail","Ricochet","https://i.scdn.co/image/ab67616d0000b273e22bac16a37570489587ad5c"],
-[3,"Olivia Rodrigo","You Seem Pretty Sad For A Girl So In Love","https://i.scdn.co/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46"],
-[2,"Social Distortion","Born To Kill","https://i.scdn.co/image/ab67616d0000b2730f71e03905b85f92ef8ff5e6"],
-[1,"Tigers Jaw","Lost On You","https://i.scdn.co/image/ab67616d0000b273100ddda181720b5a53763b3c"]
-].map(([pos,artist,album,img])=>({pos,artist,album,img}));
+const SETS = {
+  es :{ lang:'es', snippets:'snippets/',     items:NAC },
+  int:{ lang:'en', snippets:'snippets_int/', items:INT }   /* los mp3 de la versión internacional: snippets_int/01.mp3 … 35.mp3 */
+};
+let ACTIVE = SETS.es, DATA = ACTIVE.items;
 
 const $ = id => document.getElementById(id);
 const K = matchMedia('(prefers-reduced-motion: reduce)').matches ? .01 : 1;
@@ -312,16 +381,21 @@ const row=$('row'), shelf=$('shelf'), spot=$('spot'), sleeve=$('sleeve'), sleeve
       platter=$('platter'), now=$('now'), prev=$('prev'), next=$('next');
 
 /* Estantería */
-const slots = DATA.map((d,i)=>{
-  const b=document.createElement('button');
-  b.className='slot'; b.type='button';
-  b.setAttribute('aria-label',`${pad(d.pos)}: ${d.artist} – ${d.album}`);
-  b.innerHTML=`<img src="${d.img}" alt="" referrerpolicy="no-referrer"><span class="n">${pad(d.pos)}</span>`;
-  b.img=b.querySelector('img');
-  b.onclick=()=>go(i);
-  row.appendChild(b);
-  return b;
-});
+let slots=[];
+function buildShelf(){
+  row.innerHTML='';
+  slots=DATA.map((d,i)=>{
+    const b=document.createElement('button');
+    b.className='slot'; b.type='button'; b.style.setProperty('--i',i);
+    b.setAttribute('aria-label',`${pad(d.pos)}: ${d.artist} – ${d.album}`);
+    b.innerHTML=`<img src="${d.img}" alt="" referrerpolicy="no-referrer"><span class="n">${pad(d.pos)}</span>`;
+    b.img=b.querySelector('img');
+    b.onclick=()=>go(i);
+    row.appendChild(b);
+    return b;
+  });
+}
+buildShelf();
 
 let cur=-1, busy=false, pending=null;
 const bgs=[$('bgA'),$('bgB')]; let bgI=0;
@@ -358,7 +432,7 @@ function updateButtons(){
   prev.disabled = cur<=0;
   const last = cur===DATA.length-1;
   next.innerHTML = last ? ICON_RESTART : ICON_NEXT;
-  next.title = next.ariaLabel = last ? 'Volver al 20' : 'Siguiente';
+  const L=I18N[ACTIVE.lang]; next.title = last ? L.restart(DATA.length) : L.next; next.setAttribute('aria-label',next.title);
 }
 
 async function eject(){
@@ -446,16 +520,41 @@ const SOUND = {
   dir:'snippets/', volume:.88, start:0, end:null, loop:true,
   bed:.45,        /* volumen del vinilo (crepitar, siseo, tic) cuando el disco no tiene música */
   bedMusic:.45,    /* ídem cuando suena la música: súbelo para oír más la aguja, bájalo para menos */
+  silentSecs:10,  /* en modo continuo: si un disco no tiene mp3, segundos antes de pasar al siguiente */
   wow:.0016       /* oscilación de velocidad del plato (0 = ninguna); da el "vaivén" típico del vinilo */
 };
-let muted=true, ac=null, synth=null, fadeT=null, musicT=null, wantMusic=false, snipP=Promise.resolve(false);
+let continuous=true, hasNoMusic=false, advT=null, muted=true, ac=null, synth=null, fadeT=null, musicT=null, wantMusic=false, snipP=Promise.resolve(false);
 const snd = new Audio(); snd.preload='auto';       // un único elemento reutilizado (así el desbloqueo vale para todos)
 const audioCtx = () => ac || (ac = new (window.AudioContext||window.webkitAudioContext)());
 
-snd.addEventListener('timeupdate',()=>{ if(SOUND.end!=null && snd.currentTime>=SOUND.end) snd.currentTime=SOUND.start; });
+snd.addEventListener('timeupdate',()=>{
+  if(SOUND.end!=null && snd.currentTime>=SOUND.end){
+    if(continuous) onEnded(); else snd.currentTime=SOUND.start;
+  }
+});
+snd.addEventListener('ended',()=>onEnded());   // solo se dispara cuando no hay bucle
+
+/* ---------- MODO: repetir cada canción / reproducción continua (20 → 01) ---------- */
+function onEnded(){
+  if(!continuous||muted||!wantMusic) return;
+  advance();
+}
+function advance(){
+  clearTimeout(advT);
+  if(cur<DATA.length-1) go(cur+1);
+  else finishRun();
+}
+function finishRun(){            // terminó el 01: la aguja se levanta y el disco para
+  stopSound();
+  arm.style.setProperty('--a',REST); led.classList.remove('on'); disc.classList.remove('on');
+}
+function scheduleSilentAdvance(){   // disco sin mp3 en modo continuo: no hay 'ended', así que avanza por tiempo
+  clearTimeout(advT);
+  advT=setTimeout(()=>{ if(continuous&&wantMusic&&!muted) advance(); },SOUND.silentSecs*1000);
+}
 
 function prepareSnippet(i){
-  const url = SOUND.dir + pad(DATA[i].pos) + '.mp3';
+  const url = ACTIVE.snippets + pad(DATA[i].pos) + '.mp3';
   return new Promise(res=>{
     const t=setTimeout(()=>res(false),4000);
     snd.onloadeddata=()=>{clearTimeout(t); res(true);};
@@ -544,22 +643,23 @@ function wowStop(){ clearInterval(wowT); snd.playbackRate=1; }
 function startSound(){
   stopSound(true);
   if(muted) return;
-  wantMusic=true;
+  wantMusic=true; hasNoMusic=false;
   const c=audioCtx(); c.resume(); const t=c.currentTime;
   needleDrop(t);                                   // la aguja cae
   const withMusic = snipP;                         // ¿hay fragmento para este disco?
   crackleStart(t+.15, SOUND.bed);                  // vinilo girando
   musicT=setTimeout(async()=>{                     // la música entra justo después del golpe
     const ok=await withMusic;
-    if(!ok||!wantMusic||muted) return;
+    if(!wantMusic||muted) return;
+    if(!ok){ hasNoMusic=true; if(continuous) scheduleSilentAdvance(); return; }
     connectMusic();
-    snd.muted=false; snd.currentTime=SOUND.start; snd.loop=SOUND.loop&&SOUND.end==null; snd.volume=0;
+    snd.muted=false; snd.currentTime=SOUND.start; snd.loop=SOUND.loop&&!continuous&&SOUND.end==null; snd.volume=0;
     snd.play().catch(()=>{}); fadeTo(SOUND.volume,200); wowStart();
     if(synth) synth.master.gain.setTargetAtTime(SOUND.bedMusic*SOUND.volume,ac.currentTime,.4);   // el vinilo se mezcla con la música
   },350);
 }
 function stopSound(silent){
-  wantMusic=false; clearTimeout(musicT);
+  wantMusic=false; clearTimeout(musicT); clearTimeout(advT);
   if(!snd.paused){
     if(silent){clearInterval(fadeT); snd.pause(); wowStop();}
     else fadeTo(0,300,()=>{snd.pause(); wowStop();});
@@ -574,8 +674,8 @@ function unlockSnd(){            // debe llamarse dentro de un clic: desbloquea 
   snd.play().then(()=>{ if(!wantMusic) snd.pause(); }).catch(()=>{});
 }
 function setMuted(m){
-  muted=m; $('mute').classList.toggle('off',m);
-  $('mute').setAttribute('aria-label',m?'Activar sonido':'Silenciar');
+  muted=m; $('mute').classList.toggle('off',m); $('modeBtn').disabled=m;
+  syncMute();
   if(m){ stopSound(true); return; }
   audioCtx().resume();
   if(cur>-1){
@@ -584,6 +684,14 @@ function setMuted(m){
   }
 }
 $('mute').onclick=()=>setMuted(!muted);
+$('modeBtn').onclick=()=>{
+  continuous=!continuous;
+  syncMode();
+  snd.loop=SOUND.loop&&!continuous&&SOUND.end==null;           // aplica el cambio a lo que está sonando
+  if(continuous && snd.ended) onEnded();
+  if(continuous && wantMusic && hasNoMusic) scheduleSilentAdvance();
+  if(!continuous) clearTimeout(advT);
+};
 
 /* Color dominante: agrupa los píxeles por tono, pondera por viveza y devuelve un color luminoso */
 function dominant(img){
@@ -619,16 +727,40 @@ function dominant(img){
   }catch(e){ return null; }                // canvas "tainted" (sin CORS) u otro fallo
 }
 
-/* Precarga: espera a que estén todas las portadas (máx. 10 s) antes de empezar */
-async function preload(){
-  let loaded=0;
-  const tick=()=>{
-    loaded++;
-    $('loadBar').style.width=(loaded/DATA.length*100)+'%';
-    $('loadTxt').textContent=`Loading Collection… ${loaded}/${DATA.length}`;
-  };
+/* ---------- IDIOMA ---------- */
+const I18N = {
+  es:{ title:'Colección Jairito 2026 ©', hint:'Usa ← → o toca un disco de la estantería', shelf:'Estantería de discos',
+       prep:(n,t)=>`Preparando Colección… ${n}/${t}`, ready:'Colección lista', withSound:'Entrar con sonido', noSound:'Entrar sin sonido',
+       prev:'Disco anterior', next:'Siguiente disco', restart:n=>`Volver al ${n}`,
+       soundOn:'Activar sonido', soundOff:'Silenciar', loop:'Repetir cada canción', cont:n=>`Reproducción continua (${n} → 01)`,
+       count:n=>`${n} discos` },
+  en:{ title:"Jairito's Collection 2026 ©", hint:'Use ← → or tap a record on the shelf', shelf:'Record shelf',
+       prep:(n,t)=>`Preparing Collection… ${n}/${t}`, ready:'Collection ready', withSound:'Enter with sound', noSound:'Enter without sound',
+       prev:'Previous record', next:'Next record', restart:n=>`Back to ${n}`,
+       soundOn:'Turn sound on', soundOff:'Mute', loop:'Repeat each song', cont:n=>`Continuous play (${n} → 01)`,
+       count:n=>`${n} records` }
+};
+const T = () => I18N[ACTIVE.lang];
+function syncMute(){ const b=$('mute'); b.title=muted?T().soundOn:T().soundOff; b.setAttribute('aria-label',b.title); }
+function syncMode(){
+  const b=$('modeBtn'); b.classList.toggle('cont',continuous);
+  b.title=continuous?T().cont(DATA.length):T().loop; b.setAttribute('aria-label',b.title);
+}
+function applyLang(){
+  const L=T();
+  document.documentElement.lang=ACTIVE.lang; document.title=L.title; $('title').textContent=L.title;
+  $('hint').textContent=L.hint; shelf.setAttribute('aria-label',L.shelf);
+  if($('withSound')) $('withSound').textContent=L.withSound;      // la pantalla de carga ya no existe tras entrar
+  if($('noSound')) $('noSound').textContent=L.noSound;
+  prev.title=L.prev; prev.setAttribute('aria-label',L.prev);
+  updateButtons(); syncMute(); syncMode();
+}
+
+/* ---------- PRECARGA (por colección) ---------- */
+function preloadSet(set,onTick){
+  if(set.ready) return set.ready;
   const one = d => new Promise(res=>{
-    const fin=()=>{tick();res();};
+    const fin=()=>{ onTick&&onTick(); res(); };
     const im=new Image();
     im.crossOrigin='anonymous';           // necesario para poder leer los píxeles
     im.referrerPolicy='no-referrer';
@@ -642,15 +774,67 @@ async function preload(){
     };
     im.src=d.img;
   });
-  await Promise.race([Promise.all(DATA.map(one)),new Promise(r=>setTimeout(r,10000))]);
+  set.ready=Promise.race([Promise.all(set.items.map(one)),new Promise(r=>setTimeout(r,10000))]);
+  return set.ready;
+}
+
+/* ---------- CAMBIO DE COLECCIÓN ---------- */
+const wait = ms => new Promise(r=>setTimeout(r,ms*K));
+let switching=false;
+async function switchSet(key){
+  const set=SETS[key];
+  if(set===ACTIVE||switching) return;
+  switching=true;
+  document.querySelectorAll('.seg button').forEach(b=>b.disabled=true);
+  while(busy) await new Promise(r=>setTimeout(r,60));
+  busy=true; pending=null; prev.disabled=next.disabled=true;
+  const ready=preloadSet(set);                       // por si todavía no se había descargado
+  if(cur>-1) await eject();                          // el disco vuelve a su funda
+  /* 1) la estantería se hunde en cascada y un iris de color nace del selector */
+  now.classList.add('out'); $('title').classList.add('swap');
+  const veil=$('veil'), r=document.querySelector(`.seg [data-set="${key}"]`).getBoundingClientRect();
+  veil.style.setProperty('--vx',(r.left+r.width/2)+'px'); veil.style.setProperty('--vy',(r.top+r.height/2)+'px');
+  $('vt').textContent=I18N[set.lang].title; $('vs').textContent=I18N[set.lang].count(set.items.length);
+  row.classList.add('fx','out'); veil.classList.add('on');
+  await wait(1100); await ready;
+  /* 2) bajo el telón: cambia todo (datos, textos, estantería) */
+  stopSound(true);
+  ACTIVE=set; DATA=set.items; cur=-1;
+  applyLang();
+  document.querySelectorAll('.seg button').forEach(b=>{
+    const on=b.dataset.set===key; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+  });
+  row.className='row in'; buildShelf(); shelf.scrollLeft=0; void row.offsetWidth;
+  /* 3) el telón se disuelve y los discos de la nueva colección suben a su sitio */
+  $('title').classList.remove('swap');
+  veil.classList.add('off'); row.className='row fx';
+  await wait(900+DATA.length*16);
+  veil.style.transition='none'; veil.className='veil'; void veil.offsetWidth; veil.style.transition='';
+  row.className='row';
+  document.querySelectorAll('.seg button').forEach(b=>b.disabled=false);
+  busy=false; switching=false;
+  go(0);
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>switchSet(b.dataset.set));
+
+/* Precarga inicial: espera a que estén todas las portadas (máx. 10 s) antes de empezar */
+async function preload(){
+  let loaded=0;
+  applyLang();
+  await preloadSet(SETS.es,()=>{
+    loaded++;
+    $('loadBar').style.width=(loaded/SETS.es.items.length*100)+'%';
+    $('loadTxt').textContent=I18N.es.prep(loaded,SETS.es.items.length);
+  });
   /* Sin opción por defecto: la persona elige y ese clic desbloquea el audio */
-  $('loadTxt').textContent='Collection Ready';
+  $('loadTxt').textContent=I18N.es.ready;
   $('choice').hidden=false; $('withSound').focus();
   const enter=withSound=>{
     setMuted(!withSound);
     const l=$('loader'); l.classList.add('done'); setTimeout(()=>l.remove(),700);
     go(0);
     if(withSound) unlockSnd();
+    preloadSet(SETS.int);                  // la otra colección se descarga ya, en segundo plano
   };
   $('withSound').onclick=()=>enter(true);
   $('noSound').onclick=()=>enter(false);
