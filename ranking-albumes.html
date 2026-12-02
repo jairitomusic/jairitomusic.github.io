@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <title>Colección Jairito 2026 ©</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -427,9 +428,9 @@ stage.addEventListener('pointerup',e=>{
    Cada disco busca su fragmento en  snippets/NN.mp3  (NN = posición con dos cifras: 01.mp3 … 20.mp3).
    Si el fichero no existe, solo suenan la aguja y el crepitar sintetizados. */
 const SOUND = {
-  dir:'snippets/', volume:.85, start:0, end:null, loop:true,
-  bed:.55,        /* volumen del vinilo (crepitar, siseo, tic) cuando el disco no tiene música */
-  bedMusic:.9,    /* ídem cuando suena la música: súbelo para oír más la aguja, bájalo para menos */
+  dir:'snippets/', volume:.88, start:0, end:null, loop:true,
+  bed:.45,        /* volumen del vinilo (crepitar, siseo, tic) cuando el disco no tiene música */
+  bedMusic:.45,    /* ídem cuando suena la música: súbelo para oír más la aguja, bájalo para menos */
   wow:.0016       /* oscilación de velocidad del plato (0 = ninguna); da el "vaivén" típico del vinilo */
 };
 let muted=true, ac=null, synth=null, fadeT=null, musicT=null, wantMusic=false, snipP=Promise.resolve(false);
