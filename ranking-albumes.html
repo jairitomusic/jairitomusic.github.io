@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-/* Tipografía de revista/fanzine: ALL AGES (KC Fonts) si está en /fonts; si no, Anton.
-   Descarga: fontspace.com/all-ages-font-f12184 → copia el .ttf a la carpeta fonts/ */
-@font-face{font-family:'All Ages';font-display:swap;
-  src:local('ALL AGES'),local('All Ages'),
-      url('fonts/AllAges.ttf') format('truetype'),url('fonts/ALLAGES.ttf') format('truetype'),url('fonts/all-ages.ttf') format('truetype')}
+/* Tipografía de revista/fanzine: RubikDirt-Regular (KC Fonts) si está en /fonts; si no, Anton.
+   Descarga: fontspace.com/RubikDirt-Regular-f12184 → copia el .ttf a la carpeta fonts/ */
+@font-face{font-family:'RubikDirt-Regular';font-display:swap;
+  src:local('RubikDirt-Regular'),local('RubikDirt-Regular'),
+      url('fonts/RubikDirt-Regular.ttf') format('truetype'),url('fonts/RubikDirt-Regular.ttf') format('truetype'),url('fonts/RubikDirt-Regular.ttf') format('truetype')}
 
 /* El acento cambia con cada disco (lo asigna el script) y la transición es suave */
 @property --accent{syntax:'<color>';inherits:true;initial-value:#ff7a59}
@@ -24,7 +24,7 @@
   --wood:#e2a35a; --wood-d:#b3702f;
   --amber:var(--accent); --paper:#fff4e2; --muted:#cbbcf2;
   --font:var(--type);
-  --display:'All Ages','Anton','Impact','Arial Narrow',sans-serif;
+  --display:'RubikDirt-Regular','Anton','Impact','Arial Narrow',sans-serif;
   --type:'Special Elite','Courier New',monospace;
   transition:--accent calc(1.2s*var(--k)) ease;
 }
