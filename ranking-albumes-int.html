@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jairito's Collection 2026">
-<meta property="og:title" content="Colección Jairito 2026">
-<meta property="og:description" content="Mis discos favoritos del 20 al 01, en un tocadiscos interactivo.">
+<meta property="og:title" content="Jairito's Collection 2026">
+<meta property="og:description" content="My favourite records, from 35 to 01, on an interactive turntable.">
 <meta property="og:url" content="https://jairitomusic.github.io/ranking-albumes-int.html">
-<meta property="og:image" content="https://jairitomusic.github.io/Internacionales.png">
-<meta property="og:image:alt" content="Colección de discos de Jairito">
+<meta property="og:image" content="https://jairitomusic.github.io/preview-card-jairito.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jairito's record collection">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<title>Colección Jairito 2026</title>
+<title>Jairito's Collection 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
@@ -316,36 +319,36 @@ header{flex-direction:column;align-items:center;justify-content:flex-start;gap:1
 <div class="loader" id="loader" role="status" aria-live="polite">
   <div class="lv"></div>
   <div class="bar"><i id="loadBar"></i></div>
-  <div class="lt" id="loadTxt">Preparando Colección… 0/20</div>
+  <div class="lt" id="loadTxt">Preparing Collection… 0/35</div>
   <div class="choice" id="choice" hidden>
-    <button id="withSound" type="button">Entrar con sonido</button>
-    <button id="noSound" type="button" class="ghost">Entrar sin sonido</button>
+    <button id="withSound" type="button">Enter with sound</button>
+    <button id="noSound" type="button" class="ghost">Enter without sound</button>
   </div>
 </div>
 
 <header>
-  <h1 id="title">Colección Jairito 2026</h1>
+  <h1 id="title">Jairito's Collection 2026</h1>
   <div class="bar">
     <div class="seg" role="group" aria-label="Ranking">
-      <button type="button" data-set="es" class="on" aria-pressed="true">Nacional</button>
-      <button type="button" data-set="int" aria-pressed="false">International</button>
+      <button type="button" data-set="es" aria-pressed="false">Nacional</button>
+      <button type="button" data-set="int" class="on" aria-pressed="true">International</button>
     </div>
     <div class="btns">
-      <button id="first" type="button" class="mute" aria-label="Primer disco" title="Primer disco"><svg viewBox="0 0 24 24"><path d="M18.41 16.59 13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg></button>
-      <button id="prev" type="button" class="mute" aria-label="Disco anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5v14L9.6 12z"/></svg></button>
-      <button id="next" type="button" class="mute main" aria-label="Siguiente disco" title="Siguiente"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5v14l10.4-7z"/></svg></button>
-      <button id="last" type="button" class="mute" aria-label="Último disco" title="Último disco"><svg viewBox="0 0 24 24"><path d="M5.59 7.41 10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg></button>
+      <button id="first" type="button" class="mute" aria-label="First record" title="First record"><svg viewBox="0 0 24 24"><path d="M18.41 16.59 13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg></button>
+      <button id="prev" type="button" class="mute" aria-label="Previous record" title="Previous record"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5v14L9.6 12z"/></svg></button>
+      <button id="next" type="button" class="mute main" aria-label="Next record" title="Next record"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5v14l10.4-7z"/></svg></button>
+      <button id="last" type="button" class="mute" aria-label="Last record" title="Last record"><svg viewBox="0 0 24 24"><path d="M5.59 7.41 10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg></button>
       <span class="sep"></span>
-      <button id="modeBtn" class="mute mode cont" type="button" disabled aria-label="Reproducción continua (20 → 01)" title="Reproducción continua (20 → 01)">
+      <button id="modeBtn" class="mute mode cont" type="button" disabled aria-label="Continuous play (35 → 01)" title="Continuous play (35 → 01)">
       <svg class="ic-loop" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>
       <svg class="ic-cont" viewBox="0 0 24 24"><path d="M3 10h11v2H3zm0-4h11v2H3zm0 8h7v2H3zm13-1v8l6-4z"/></svg>
     </button>
-      <button id="mute" class="mute off" type="button" aria-label="Activar sonido" title="Sonido">
+      <button id="mute" class="mute off" type="button" aria-label="Turn sound on" title="Turn sound on">
       <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     </div>
   </div>
-  <span id="hint">Usa ← → o toca un disco de la estantería</span>
+  <span id="hint">Use ← → or tap a record on the shelf</span>
 </header>
 
 <main class="stage" id="stage">
@@ -441,7 +444,7 @@ const SETS = {
   es :{ lang:'es', snippets:'snippets/',     items:NAC },
   int:{ lang:'en', snippets:'snippets_int/', items:INT }   /* los mp3 de la versión internacional: snippets_int/01.mp3 … 35.mp3 */
 };
-let ACTIVE = SETS.es, DATA = ACTIVE.items;
+let ACTIVE = SETS.int, DATA = ACTIVE.items;   /* colección con la que se abre la web */
 
 const $ = id => document.getElementById(id);
 const K = matchMedia('(prefers-reduced-motion: reduce)').matches ? .01 : 1;
@@ -906,21 +909,22 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>switchSet(b.da
 /* Precarga inicial: espera a que estén todas las portadas (máx. 10 s) antes de empezar */
 async function preload(){
   let loaded=0;
+  const first=ACTIVE, other=(ACTIVE===SETS.int?SETS.es:SETS.int), L=I18N[first.lang];
   applyLang();
-  await preloadSet(SETS.es,()=>{
+  await preloadSet(first,()=>{
     loaded++;
-    $('loadBar').style.width=(loaded/SETS.es.items.length*100)+'%';
-    $('loadTxt').textContent=I18N.es.prep(loaded,SETS.es.items.length);
+    $('loadBar').style.width=(loaded/first.items.length*100)+'%';
+    $('loadTxt').textContent=L.prep(loaded,first.items.length);
   });
   /* Sin opción por defecto: la persona elige y ese clic desbloquea el audio */
-  $('loadTxt').textContent=I18N.es.ready;
+  $('loadTxt').textContent=L.ready;
   $('choice').hidden=false; $('withSound').focus();
   const enter=withSound=>{
     setMuted(!withSound);
     const l=$('loader'); l.classList.add('done'); setTimeout(()=>l.remove(),700);
     go(0);
     if(withSound) unlockSnd();
-    preloadSet(SETS.int);                  // la otra colección se descarga ya, en segundo plano
+    preloadSet(other);                     // la otra colección se descarga ya, en segundo plano
   };
   $('withSound').onclick=()=>enter(true);
   $('noSound').onclick=()=>enter(false);
