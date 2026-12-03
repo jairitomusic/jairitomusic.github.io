@@ -273,11 +273,24 @@ header{flex-direction:column;align-items:center;justify-content:flex-start;gap:1
   .stage{--tw:clamp(220px,min(37vw,calc(100vh - 560px)),440px);--tw:clamp(220px,min(37vw,calc(100dvh - 560px)),440px);--sw:calc(var(--tw)*.77)}
   .info{--ih:clamp(96px,min(16vw,19vh),180px);--ih:clamp(96px,min(16vw,19dvh),180px)}
 }
-@media (min-width:761px) and (max-height:900px){ #hint{display:none} }
+@media (min-width:761px) and (max-height:1000px){ #hint{display:none} }
 @media (max-width:760px){
   .info{--ih:clamp(116px,34vw,170px)}
   .rank{font-size:clamp(64px,24vw,108px)}
   .slot{width:74px}
+}
+
+/* escritorio: todo se reparte según la ALTURA de la ventana (portátiles con barras del navegador incluidas) */
+@media (min-width:761px){
+  :root{--slot:clamp(52px,11vh,104px);--ihd:clamp(64px,15vh,180px);
+        --slot:clamp(52px,11dvh,104px);--ihd:clamp(64px,15dvh,180px)}
+  .stage{--tw:clamp(150px,min(37vw,calc(100vh - 280px - var(--ihd) - var(--slot))),440px);
+         --tw:clamp(150px,min(37vw,calc(100dvh - 280px - var(--ihd) - var(--slot))),440px);
+         --sw:calc(var(--tw)*.77)}
+  .info{--ih:min(16vw,var(--ihd))}
+  .rank{font-size:min(clamp(64px,11vw,128px),calc(var(--ih)*1.05))}
+  .slot{width:var(--slot)}
+  .shelf{padding-top:28px}
 }
 </style>
 </head>
@@ -386,8 +399,8 @@ const INT = [
  [24,"Ratboys","Singin’ to an Empty Chair","https://i.scdn.co/image/ab67616d0000b27336759abf53baa9daf1e49c7e"],
  [23,"Chat Pile","Who Loves The Sun","https://i.scdn.co/image/ab67616d0000b273ab1229a45362b56b4d06a405"],
  [22,"Slayyyter","WOR$T GIRL IN AMERICA","https://i.scdn.co/image/ab67616d0000b2734c6a0c9499470002aa8ba96f"],
- [21,"Converge","Love Is Not Enough","https://i.scdn.co/image/ab67616d0000b2734576b3c0d15b1200011f1dea"],
- [20,"Comeback Kid","Chosen Hell","https://i.scdn.co/image/ab67616d0000b2734911869d82f5f5f8cec41822"],
+ [21,"Comeback Kid","Chosen Hell","https://i.scdn.co/image/ab67616d0000b2734911869d82f5f5f8cec41822"],
+ [20,"Converge","Love Is Not Enough","https://i.scdn.co/image/ab67616d0000b2734576b3c0d15b1200011f1dea"],
  [19,"Grade 2","Talk About It","https://i.scdn.co/image/ab67616d0000b273ace27fd312f61a859c0cf5c0"],
  [18,"Gluecifer","Same Drug New High","https://i.scdn.co/image/ab67616d0000b273a7f054c143f10c7db7eec2cd"],
  [17,"Green Lung","Necropolitan","https://i.scdn.co/image/ab67616d0000b2735e2161bf3f93be672b7220d9"],
