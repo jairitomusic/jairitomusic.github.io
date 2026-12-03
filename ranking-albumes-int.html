@@ -178,7 +178,7 @@ header{flex-wrap:wrap}
 .rank{flex:none;font-family:var(--display);font-size:clamp(64px,11vw,128px);font-weight:400;line-height:.9;color:var(--amber);
   letter-spacing:.01em;font-variant-numeric:tabular-nums}
 /* El script reduce --s hasta que artista + álbum caben en la caja, así nada desborda ni descoloca los botones */
-.who{--s:1;flex:1;min-width:0;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.who{--s:1;flex:1;min-width:0;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;overflow-wrap:normal;word-break:normal;hyphens:none}
 .who b{display:block;font-family:var(--display);text-transform:uppercase;font-size:calc(clamp(30px,5vw,64px)*var(--s));font-weight:400;line-height:1.05;letter-spacing:.02em;
   color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
 .who span{display:block;margin-top:.4em;font-family:var(--type);font-size:calc(clamp(16px,2.1vw,28px)*var(--s));font-weight:400;line-height:1.2;
@@ -548,9 +548,14 @@ async function go(n){
 }
 
 function fitWho(){
+  /* Reduce la letra hasta que artista + álbum caben en alto Y en ancho.
+     Las palabras sueltas nunca se parten: si no caben, la letra se encoge; los nombres con espacios sí pasan a varias líneas. */
   const w=$('who'); let k=1; w.style.setProperty('--s',k);
-  while(w.scrollHeight>w.clientHeight+1 && k>.4){k-=.05; w.style.setProperty('--s',k.toFixed(2));}
+  const overflows=()=>w.scrollHeight>w.clientHeight+1 || w.scrollWidth>w.clientWidth+1;
+  while(overflows() && k>.25){k-=.04; w.style.setProperty('--s',k.toFixed(2));}
 }
+/* al cargar las tipografías web cambian las medidas: se vuelve a ajustar */
+if(document.fonts){ document.fonts.ready.then(fitWho); document.fonts.addEventListener('loadingdone',fitWho); }
 addEventListener('resize',fitWho);
 shelf.addEventListener('wheel',e=>{
   if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){shelf.scrollLeft+=e.deltaY;e.preventDefault();}
