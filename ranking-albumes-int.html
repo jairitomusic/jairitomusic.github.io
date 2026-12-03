@@ -292,6 +292,11 @@ header{flex-direction:column;align-items:center;justify-content:flex-start;gap:1
   .slot{width:var(--slot)}
   .shelf{padding-top:28px}
 }
+@media (max-width:420px){
+  .btns{gap:6px}
+  .bar .mute{width:41px}
+  .btns .sep{margin:0 2px}
+}
 </style>
 </head>
 <body>
@@ -318,8 +323,10 @@ header{flex-direction:column;align-items:center;justify-content:flex-start;gap:1
       <button type="button" data-set="int" aria-pressed="false">International</button>
     </div>
     <div class="btns">
+      <button id="first" type="button" class="mute" aria-label="Primer disco" title="Primer disco"><svg viewBox="0 0 24 24"><path d="M18.41 16.59 13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg></button>
       <button id="prev" type="button" class="mute" aria-label="Disco anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5v14L9.6 12z"/></svg></button>
       <button id="next" type="button" class="mute main" aria-label="Siguiente disco" title="Siguiente"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5v14l10.4-7z"/></svg></button>
+      <button id="last" type="button" class="mute" aria-label="Último disco" title="Último disco"><svg viewBox="0 0 24 24"><path d="M5.59 7.41 10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg></button>
       <span class="sep"></span>
       <button id="modeBtn" class="mute mode cont" type="button" disabled aria-label="Reproducción continua (20 → 01)" title="Reproducción continua (20 → 01)">
       <svg class="ic-loop" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>
@@ -487,8 +494,9 @@ const animate = (frames,ms) => sleeve.animate(frames,{duration:ms*K*SPEED,easing
 
 const ICON_NEXT = next.innerHTML;
 const ICON_RESTART = '<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6.5 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg>';
+const firstBtn=$('first'), lastBtn=$('last');
 function updateButtons(){
-  prev.disabled = cur<=0;
+  prev.disabled = cur<=0; firstBtn.disabled = cur<=0; lastBtn.disabled = cur>=DATA.length-1;
   const last = cur===DATA.length-1;
   next.innerHTML = last ? ICON_RESTART : ICON_NEXT;
   const L=I18N[ACTIVE.lang]; next.title = last ? L.restart(DATA.length) : L.next; next.setAttribute('aria-label',next.title);
@@ -528,7 +536,7 @@ async function go(n){
   n=Math.max(0,Math.min(DATA.length-1,n));
   if(busy){pending=n;return;}
   if(n===cur) return;
-  busy=true; prev.disabled=next.disabled=true;
+  busy=true; prev.disabled=next.disabled=firstBtn.disabled=lastBtn.disabled=true;
   now.classList.add('out');
   if(cur>-1) await eject();
   const s=slots[n];
@@ -564,7 +572,11 @@ shelf.addEventListener('wheel',e=>{
 const step = dir => go(dir>0 && cur===DATA.length-1 ? 0 : cur+dir);
 next.onclick=()=>step(1);
 prev.onclick=()=>step(-1);
+firstBtn.onclick=()=>go(0);
+lastBtn.onclick=()=>go(DATA.length-1);
 addEventListener('keydown',e=>{
+  if(e.key==='Home'){e.preventDefault();go(0);}
+  if(e.key==='End'){e.preventDefault();go(DATA.length-1);}
   if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();step(1);}
   if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
 });
@@ -795,12 +807,12 @@ function dominant(img){
 const I18N = {
   es:{ title:'Colección Jairito 2026 ©', hint:'Usa ← → o toca un disco de la estantería', shelf:'Estantería de discos',
        prep:(n,t)=>`Preparando Colección… ${n}/${t}`, ready:'Colección lista', withSound:'Entrar con sonido', noSound:'Entrar sin sonido',
-       prev:'Disco anterior', next:'Siguiente disco', restart:n=>`Volver al ${n}`,
+       prev:'Disco anterior', next:'Siguiente disco', first:'Primer disco', last:'Último disco', restart:n=>`Volver al ${n}`,
        soundOn:'Activar sonido', soundOff:'Silenciar', loop:'Repetir cada canción', cont:n=>`Reproducción continua (${n} → 01)`,
        count:n=>`${n} discos` },
   en:{ title:"Jairito's Collection 2026 ©", hint:'Use ← → or tap a record on the shelf', shelf:'Record shelf',
        prep:(n,t)=>`Preparing Collection… ${n}/${t}`, ready:'Collection ready', withSound:'Enter with sound', noSound:'Enter without sound',
-       prev:'Previous record', next:'Next record', restart:n=>`Back to ${n}`,
+       prev:'Previous record', next:'Next record', first:'First record', last:'Last record', restart:n=>`Back to ${n}`,
        soundOn:'Turn sound on', soundOff:'Mute', loop:'Repeat each song', cont:n=>`Continuous play (${n} → 01)`,
        count:n=>`${n} records` }
 };
@@ -817,6 +829,8 @@ function applyLang(){
   if($('withSound')) $('withSound').textContent=L.withSound;      // la pantalla de carga ya no existe tras entrar
   if($('noSound')) $('noSound').textContent=L.noSound;
   prev.title=L.prev; prev.setAttribute('aria-label',L.prev);
+  firstBtn.title=L.first; firstBtn.setAttribute('aria-label',L.first);
+  lastBtn.title=L.last; lastBtn.setAttribute('aria-label',L.last);
   updateButtons(); syncMute(); syncMode();
 }
 
@@ -851,7 +865,7 @@ async function switchSet(key){
   switching=true;
   document.querySelectorAll('.seg button').forEach(b=>b.disabled=true);
   while(busy) await new Promise(r=>setTimeout(r,60));
-  busy=true; pending=null; prev.disabled=next.disabled=true;
+  busy=true; pending=null; prev.disabled=next.disabled=firstBtn.disabled=lastBtn.disabled=true;
   const ready=preloadSet(set);                       // por si todavía no se había descargado
   if(cur>-1) await eject();                          // el disco vuelve a su funda
   /* 1) la estantería se hunde en cascada y un iris de color nace del selector */
